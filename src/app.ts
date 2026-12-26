@@ -1,5 +1,5 @@
 import express from "express";
-import helmet from "helmet";
+import { default as helmet } from "helmet";
 import morgan from "morgan";
 import { corsMiddleware } from "./config/cors.js";
 import { connectDatabase, isDatabaseHealthy } from "./config/database.js";
