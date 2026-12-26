@@ -80,7 +80,7 @@ beforeAll(async () => {
     users[name] = { id: user.id, token };
   }
 
-  app = (await import("../src/app.js")).createApp();
+  app = (await import("../src/create-app.js")).createApp();
 
   const category = async (name: string, pricePerKg: number, isActive = true) =>
     (await call("admin", "post", "/admin/categories", {

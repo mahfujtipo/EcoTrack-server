@@ -86,7 +86,7 @@ beforeAll(async () => {
     plugins: [jwt()],
   });
   server.on("request", toNodeHandler(auth));
-  app = (await import("../src/app.js")).createApp();
+  app = (await import("../src/create-app.js")).createApp();
 });
 
 afterAll(async () => {

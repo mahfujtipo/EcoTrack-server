@@ -145,7 +145,7 @@ beforeAll(async () => {
     const { token } = (await (await realFetch(`${authUrl}/api/auth/token`, { headers: { cookie } })).json()) as { token: string };
     users[name] = { id: user.id, token };
   }
-  app = (await import("../src/app.js")).createApp();
+  app = (await import("../src/create-app.js")).createApp();
   plastic = (await call("admin", "post", "/admin/categories", { name: "Plastic", description: "Bottles", image: "https://e.com/a.png", pricePerKg: 12.35 })).body.data._id;
   area = (await call("admin", "post", "/admin/areas", { name: "Hathazari", city: "Chattogram" })).body.data._id;
 });

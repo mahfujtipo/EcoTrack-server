@@ -96,7 +96,7 @@ beforeAll(async () => {
     tokens[name] = await tokenFor(email, password);
   }
 
-  const { createApp } = await import("../src/app.js");
+  const { createApp } = await import("../src/create-app.js");
   const { authenticate } = await import("../src/middleware/authenticate.js");
   const guards = await import("../src/middleware/authorize.js");
   const { errorHandler } = await import("../src/middleware/error-handler.js");
