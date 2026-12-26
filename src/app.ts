@@ -2,7 +2,7 @@ import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import { corsMiddleware } from "./config/cors.js";
-import { isDatabaseHealthy } from "./config/database.js";
+import { connectDatabase, isDatabaseHealthy } from "./config/database.js";
 import { getEnv } from "./config/env.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFound } from "./middleware/not-found.js";
@@ -12,7 +12,7 @@ import { stripeWebhook } from "./modules/payments/webhook.routes.js";
 import { apiRouter } from "./routes/index.js";
 import "./types/index.js";
 
-export function createApp() {
+export function createApp(options: { connectDatabasePerRequest?: boolean } = {}) {
   const env = getEnv();
   const app = express();
   app.disable("x-powered-by");
@@ -22,6 +22,21 @@ export function createApp() {
   app.use(corsMiddleware(env.CLIENT_URL));
   // Morgan's formats never include the Authorization header.
   if (env.NODE_ENV !== "test") app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
+
+  if (options.connectDatabasePerRequest) {
+    app.use(async (_req, _res, next) => {
+      try {
+        await connectDatabase(env, { initializeIndexes: false });
+        next();
+      } catch (error) {
+        next(error);
+      }
+    });
+  }
+
+  app.get("/", (_req, res) => {
+    res.json({ success: true, message: "EcoTrack API is running" });
+  });
 
   app.get("/health", async (_req, res) => {
     const healthy = await isDatabaseHealthy();
