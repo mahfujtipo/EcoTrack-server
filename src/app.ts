@@ -1,5 +1,5 @@
 import express from "express";
-import { default as helmet } from "helmet";
+import * as helmet from "helmet";
 import morgan from "morgan";
 import { corsMiddleware } from "./config/cors.js";
 import { connectDatabase, isDatabaseHealthy } from "./config/database.js";
@@ -18,7 +18,7 @@ export function createApp(options: { connectDatabasePerRequest?: boolean } = {})
   app.disable("x-powered-by");
   app.set("trust proxy", env.TRUST_PROXY);
 
-  app.use(helmet());
+  app.use(helmet.default());
   app.use(corsMiddleware(env.CLIENT_URL));
   // Morgan's formats never include the Authorization header.
   if (env.NODE_ENV !== "test") app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
